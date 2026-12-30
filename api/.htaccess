@@ -1,0 +1,5 @@
+# Café Kolberg – Bewertungs-Programm: Zugangsdaten nie ausliefern.
+<FilesMatch "^config\.local\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
