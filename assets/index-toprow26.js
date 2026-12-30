@@ -936,3 +936,7 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
  if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
  new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+;(function(){var T={pl:"Jedyna palarnia kawy w Polsce, która pali na Novoroasterze w pełni transparentnie na oczach klientów – od zielonego ziarna do brązowego. To wyjątkowe przeżycie i prawdziwy highlight dla każdego, kto do nas przychodzi.",de:"Die einzige Kaffeerösterei in Polen, die mit dem Novoroaster vollkommen transparent vor den Augen der Kunden röstet – von der grünen bis zur braunen Bohne. Ein Erlebnis und echtes Highlight für jeden, der zu uns in die Rösterei kommt.",en:"The only coffee roastery in Poland roasting with a Novoroaster fully transparently in front of customers – from green bean to brown bean. An experience and a real highlight for everyone who visits our roastery."};
+function add(){try{var path=location.pathname;if(!/palarnia-kawy|kaffeeroesterei|coffee-roastery|palarnia-kawy-smakawa/.test(path))return;if(document.querySelector('.novoroaster-highlight'))return;var lang=path.indexOf('/de/')===0?'de':path.indexOf('/en/')===0?'en':'pl';var h=document.querySelector('h1');if(!h)return;var p=document.createElement('p');p.className='novoroaster-highlight';p.innerHTML='<strong></strong>';p.firstChild.textContent=T[lang];h.after(p);}catch(e){}}
+new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();})();
