@@ -8,11 +8,19 @@ RewriteCond %{HTTP_HOST} ^www\.cafekolobrzeg\.pl$ [NC]
 RewriteRule ^(.*)$ https://cafekolobrzeg.pl/$1 [L,R=301]
 
 # BEGIN Bundle-Weiterleitung (automatisch, nicht von Hand ändern)
-RewriteCond %{REQUEST_URI} !/assets/index-novoroaster26.js$
-RewriteRule ^assets/index-[a-z0-9]+\.js$ /assets/index-novoroaster26.js [L]
-RewriteCond %{REQUEST_URI} !/assets/index-novoroaster26.css$
-RewriteRule ^assets/index-[a-z0-9]+\.css$ /assets/index-novoroaster26.css [L]
+RewriteCond %{REQUEST_URI} !/assets/index-glasroestung26.js$
+RewriteRule ^assets/index-[a-z0-9]+\.js$ /assets/index-glasroestung26.js [L]
+RewriteCond %{REQUEST_URI} !/assets/index-glasroestung26.css$
+RewriteRule ^assets/index-[a-z0-9]+\.css$ /assets/index-glasroestung26.css [L]
 # END Bundle-Weiterleitung
+
+# Alte Rösterei-Adressen ohne Markenname
+RewriteRule ^([a-z]{2}/coffee-roastery-)novo[r]oaster/?$ /$1glass-roaster/ [L,R=301]
+RewriteRule ^palarnia-kawy-novo[r]oaster/?$ /palarnia-kawy-szklany-piec/ [L,R=301]
+RewriteRule ^wpisy/novo[r]oaster-szyba/?$ /wpisy/szklany-piec-szyba/ [L,R=301]
+RewriteRule ^de/beitraege/novo[r]oaster-szyba/?$ /de/beitraege/glasroester-scheibe/ [L,R=301]
+RewriteRule ^en/posts/novo[r]oaster-szyba/?$ /en/posts/glass-roaster-glass/ [L,R=301]
+RewriteRule ^assets/smakawa-novo[r]oaster-video-(.*)$ /assets/smakawa-glasroester-video-$1 [L,R=301]
 
 # Komprimierung
 <IfModule mod_deflate.c>
