@@ -71,3 +71,7 @@ body:has([role="dialog"]) *:has([role="dialog"]):not([role="dialog"]){container-
 /* Roastery buttons in second menu line, two lines total 30.12.2026 */
 .roaster-low-row{display:contents!important}
 .roaster-menu-btn{display:inline-flex!important;align-items:center;vertical-align:middle}
+
+/* Roastery buttons visible in second line 30.12.2026 */
+.roaster-menu-btn{display:inline-flex!important;align-items:center;flex-shrink:0!important;visibility:visible!important;opacity:1!important}
+@media (max-width:640px){.roaster-second-row .roaster-menu-btn{order:-1}}

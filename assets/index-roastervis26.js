@@ -915,28 +915,31 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
  if(document.body)start(); else document.addEventListener("DOMContentLoaded",start);
 })();
 
-/* Roastery menu buttons lower right 30.12.2026 */
+/* Roastery menu buttons second line visible 30.12.2026 */
 (function(){
  var L={pl:[["☕ Palarnia kawy Kołobrzeg","/palarnia-kawy-kolobrzeg/"],["Palarnia kawy Polska","/palarnia-kawy-polska/"]],
  de:[["☕ Kaffeerösterei Kołobrzeg","/de/kaffeeroesterei-kolobrzeg/"],["Kaffeerösterei Polen","/de/coffee-roastery-polska/"]],
  en:[["☕ Coffee roastery Kołobrzeg","/en/coffee-roastery-kolobrzeg/"],["Coffee roastery Poland","/en/coffee-roastery-polska/"]]};
  function lang(){var p=location.pathname;return p.indexOf('/de/')===0?'de':p.indexOf('/en/')===0?'en':'pl';}
  function add(){
-  if(document.querySelector('.roaster-menu-btn'))return;
-  var navs=document.querySelectorAll('header nav, .seo-head nav');
+  var navs=document.querySelectorAll('header nav');
   navs.forEach(function(nav){
-   var rank=null, links=nav.querySelectorAll('a');
-   for(var i=0;i<links.length;i++){if(/^Ranking/.test((links[i].textContent||'').trim())){rank=links[i];break;}}
+   if(nav.querySelector('.roaster-menu-btn'))return;
+   var links=nav.querySelectorAll('a'),rank=null;
+   for(var i=0;i<links.length;i++){if(/^(Ranking|Café-Ranking|Eis-Ranking|Coffee shop ranking)/.test((links[i].textContent||'').trim())){rank=links[i];break;}}
+   if(!rank)return;
    var rows=[].filter.call(nav.children,function(c){return c.querySelector&&c.querySelector('a');});
    var target=rows.length>=2?rows[1]:nav;
+   target.classList.add('roaster-second-row');
    L[lang()].forEach(function(it){
     var a=document.createElement('a');a.href=it[1];a.textContent=it[0];
     a.className=(rank?rank.className+' ':'')+'roaster-menu-btn';
+    a.setAttribute('data-roaster-menu','1');
     target.appendChild(a);
    });
   });
  }
- var t=setInterval(add,500);setTimeout(function(){clearInterval(t)},15000);
+ var t=setInterval(add,400);setTimeout(function(){clearInterval(t)},60000);
  if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
  new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});
 })();
