@@ -59,4 +59,5 @@ body:has([role="dialog"]) *:has([role="dialog"]):not([role="dialog"]){container-
 /* Light cream roastery buttons + wider text 30.12.2026 */
 .roaster-menu-btn{background:#f5e6cc!important;color:#5a3517!important;border:1px solid #d9b98a!important}
 .roaster-badge--main,.roaster-badge--gold{background:#f5e6cc!important;color:#5a3517!important;border-color:#d9b98a!important}
-@media(min-width:1024px){.max-w-3xl{max-width:60rem!important}.max-w-5xl{max-width:72rem!important}.max-w-6xl{max-width:80rem!important}}
+
+.roaster-top-row{display:flex;gap:.4rem;flex-wrap:wrap;flex-basis:100%;order:-1;margin-bottom:.35rem}

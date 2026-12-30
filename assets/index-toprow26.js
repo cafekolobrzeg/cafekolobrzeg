@@ -924,11 +924,11 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
  function add(){
   if(document.querySelector('.roaster-menu-btn'))return;
   var navs=document.querySelectorAll('header nav, .seo-head nav');
-  navs.forEach(function(nav){
+  navs.forEach(function(nav){ var row=document.createElement('div');row.className='roaster-top-row';nav.insertBefore(row,nav.firstChild);
    L[lang()].forEach(function(it){
     var a=document.createElement('a');a.href=it[1];a.textContent=it[0];a.className='roaster-menu-btn';
     a.style.cssText='display:inline-block;background:#f5e6cc;color:#5a3517!important;border:1px solid #d9b98a;padding:.35rem .8rem;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;margin:.15rem';
-    nav.appendChild(a);
+    row.appendChild(a);
    });
   });
  }
