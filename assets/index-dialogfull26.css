@@ -22,3 +22,8 @@ html,body{width:100%!important;margin:0!important;padding:0!important;overflow-y
 [data-generated-space-root],.hatch-space-root{width:100%!important;max-width:none!important;margin:0!important;position:static!important;overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}
 [role="dialog"].fixed{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100dvw!important;max-width:100dvw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
 .seo-head,.seo-main,.seo-foot{width:100%;box-sizing:border-box}
+
+/* Scroll-Fix 4: Dialog selbst volle Fensterbreite. left:50%+translate
+   zentriert auch wenn ein Vorfahre (transform/contain) den fixed-Bezug
+   auf die schmale Mittelspalte begrenzt. Inhalt bleibt max-w-3xl. */
+[role="dialog"]{left:50%!important;right:auto!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;transform:translateX(-50%)!important;overflow-y:auto!important}
