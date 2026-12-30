@@ -927,13 +927,13 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
   navs.forEach(function(nav){
    var rank=null, links=nav.querySelectorAll('a');
    for(var i=0;i<links.length;i++){if(/^Ranking/.test((links[i].textContent||'').trim())){rank=links[i];break;}}
-   var row=document.createElement('span');row.className='roaster-low-row';
+   var rows=[].filter.call(nav.children,function(c){return c.querySelector&&c.querySelector('a');});
+   var target=rows.length>=2?rows[1]:nav;
    L[lang()].forEach(function(it){
     var a=document.createElement('a');a.href=it[1];a.textContent=it[0];
     a.className=(rank?rank.className+' ':'')+'roaster-menu-btn';
-    row.appendChild(a);
+    target.appendChild(a);
    });
-   nav.appendChild(row);
   });
  }
  var t=setInterval(add,500);setTimeout(function(){clearInterval(t)},15000);

@@ -67,3 +67,7 @@ body:has([role="dialog"]) *:has([role="dialog"]):not([role="dialog"]){container-
 .roaster-low-row{display:flex;gap:.4rem;flex-wrap:wrap;flex-basis:100%;order:999;justify-content:flex-end;margin-top:.35rem}
 .roaster-menu-btn{background:#f5e6cc!important;color:#5a3517!important;border:1px solid #d9b98a!important;border-radius:999px!important;padding:.35rem .8rem!important;text-decoration:none!important;white-space:nowrap;font:inherit}
 @media (max-width:640px){.roaster-low-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-end;scrollbar-width:none}.roaster-low-row::-webkit-scrollbar{display:none}}
+
+/* Roastery buttons in second menu line, two lines total 30.12.2026 */
+.roaster-low-row{display:contents!important}
+.roaster-menu-btn{display:inline-flex!important;align-items:center;vertical-align:middle}
