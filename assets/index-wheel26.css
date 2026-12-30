@@ -14,3 +14,11 @@ html,body{overflow-y:auto!important;overflow-x:clip!important;height:auto!import
 [data-generated-space-root]{position:static!important;overflow:visible!important;transform:none!important}
 [role="dialog"].fixed{position:fixed!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100dvw!important;max-width:100dvw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important;transform:none!important;background:var(--bg,#fff8ec)!important}
 [role="dialog"].fixed>div{margin-left:auto!important;margin-right:auto!important}
+
+/* Scroll-Fix 3 (30.12.2026): Layout/Inhaltsbreite unveraendert (zentrierte
+   Spalte wie bisher), aber Mausrad scrollt ueberall links/rechts.
+   Dialog-Overlay volle Fensterbreite, Body/Root volle Breite. */
+html,body{width:100%!important;margin:0!important;padding:0!important;overflow-y:auto!important;overflow-x:clip!important;height:auto!important}
+[data-generated-space-root],.hatch-space-root{width:100%!important;max-width:none!important;margin:0!important;position:static!important;overflow:visible!important;transform:none!important;filter:none!important;contain:none!important}
+[role="dialog"].fixed{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100dvw!important;max-width:100dvw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
+.seo-head,.seo-main,.seo-foot{width:100%;box-sizing:border-box}
