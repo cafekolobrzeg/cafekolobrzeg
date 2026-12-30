@@ -89,3 +89,13 @@ body:has([role="dialog"]) *:has([role="dialog"]):not([role="dialog"]){container-
 .seo-langs{display:flex;gap:.6rem;justify-content:flex-end;margin:.35rem 0 0}
 .seo-langs a{color:#177245;text-decoration:none}
 @media (max-width:640px){.seo-head{padding:.6rem 1rem}.seo-brand{font-size:1.1rem}.seo-nav-row{gap:.4rem .85rem;font-size:.9rem}}
+
+/* Menu first row fit 30.12.2026: Ranking śniadań was cut off (extra roastery
+   ranking pill made row wider than container, nowrap + hidden scrollbar).
+   Slightly wider header, smaller font/gap/pill padding so all items fit. */
+.seo-head{max-width:72rem!important}
+.seo-nav-row{gap:.35rem .65rem;font-size:.92rem}
+.seo-nav-row .roaster-ranking-btn,.seo-nav-row .roaster-menu-btn{padding:.28rem .6rem!important;font-size:.92rem}
+header nav{font-size:.95rem}
+header nav div,header nav ul{column-gap:.7rem!important}
+@media (max-width:640px){.seo-nav-row{gap:.35rem .7rem;font-size:.9rem}}
