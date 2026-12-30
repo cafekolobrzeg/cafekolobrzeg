@@ -8,10 +8,10 @@ RewriteCond %{HTTP_HOST} ^www\.cafekolobrzeg\.pl$ [NC]
 RewriteRule ^(.*)$ https://cafekolobrzeg.pl/$1 [L,R=301]
 
 # BEGIN Bundle-Weiterleitung (automatisch, nicht von Hand ändern)
-RewriteCond %{REQUEST_URI} !/assets/index-scrollone26.js$
-RewriteRule ^assets/index-[a-z0-9]+\.js$ /assets/index-scrollone26.js [L]
-RewriteCond %{REQUEST_URI} !/assets/index-scrollone26.css$
-RewriteRule ^assets/index-[a-z0-9]+\.css$ /assets/index-scrollone26.css [L]
+RewriteCond %{REQUEST_URI} !/assets/index-dialogscroll26.js$
+RewriteRule ^assets/index-[a-z0-9]+\.js$ /assets/index-dialogscroll26.js [L]
+RewriteCond %{REQUEST_URI} !/assets/index-dialogscroll26.css$
+RewriteRule ^assets/index-[a-z0-9]+\.css$ /assets/index-dialogscroll26.css [L]
 # END Bundle-Weiterleitung
 
 # Komprimierung
