@@ -99,3 +99,10 @@ body:has([role="dialog"]) *:has([role="dialog"]):not([role="dialog"]){container-
 header nav{font-size:.95rem}
 header nav div,header nav ul{column-gap:.7rem!important}
 @media (max-width:640px){.seo-nav-row{gap:.35rem .7rem;font-size:.9rem}}
+
+/* Center text column 30.12.2026: roastery + Poland ranking like cafe ranking,
+   wider and centered, header/main/footer same left/right edge (was 48rem main
+   vs 64rem header on Poland page, text looked far left / misaligned). */
+html,body{margin:0;padding:0}
+.seo-head,.seo-main,.seo-foot{max-width:72rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1.5rem!important;padding-right:1.5rem!important;box-sizing:border-box!important;width:100%}
+@media (max-width:640px){.seo-head,.seo-main,.seo-foot{padding-left:1rem!important;padding-right:1rem!important}}
