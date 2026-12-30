@@ -927,7 +927,7 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
   navs.forEach(function(nav){
    L[lang()].forEach(function(it){
     var a=document.createElement('a');a.href=it[1];a.textContent=it[0];a.className='roaster-menu-btn';
-    a.style.cssText='display:inline-block;background:#7a4a21;color:#fff!important;padding:.35rem .8rem;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;margin:.15rem';
+    a.style.cssText='display:inline-block;background:#f5e6cc;color:#5a3517!important;border:1px solid #d9b98a;padding:.35rem .8rem;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;margin:.15rem';
     nav.appendChild(a);
    });
   });
