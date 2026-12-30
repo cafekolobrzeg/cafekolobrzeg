@@ -75,3 +75,17 @@ body:has([role="dialog"]) *:has([role="dialog"]):not([role="dialog"]){container-
 /* Roastery buttons visible in second line 30.12.2026 */
 .roaster-menu-btn{display:inline-flex!important;align-items:center;flex-shrink:0!important;visibility:visible!important;opacity:1!important}
 @media (max-width:640px){.roaster-second-row .roaster-menu-btn{order:-1}}
+
+/* Static menu spacing fix 30.12.2026: match homepage menu, exactly two lines.
+   Static roastery pages have no JS bundle, so .seo-head needs its own CSS;
+   without it nav links had no gap and stuck together. */
+.seo-head{max-width:64rem;margin:0 auto;padding:1rem;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#3d2b1f;line-height:1.5}
+.seo-brand{display:inline-block;font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:#14532d;text-decoration:none;margin-bottom:.5rem}
+.seo-head nav{display:flex;flex-direction:column;gap:.45rem}
+.seo-nav-row{display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem 1rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.15rem}
+.seo-nav-row::-webkit-scrollbar{display:none}
+.seo-nav-row a{color:#177245;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.seo-nav-row a:hover{text-decoration:underline}
+.seo-langs{display:flex;gap:.6rem;justify-content:flex-end;margin:.35rem 0 0}
+.seo-langs a{color:#177245;text-decoration:none}
+@media (max-width:640px){.seo-head{padding:.6rem 1rem}.seo-brand{font-size:1.1rem}.seo-nav-row{gap:.4rem .85rem;font-size:.9rem}}
