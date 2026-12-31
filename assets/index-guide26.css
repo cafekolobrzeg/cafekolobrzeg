@@ -149,3 +149,9 @@ header{max-width:100%!important;overflow-x:hidden!important}
 .seo-main ol li{margin:.5rem 0;list-style:none}
 .seo-main ol{padding-left:0}
 @media (max-width:640px){.ranking-thumb{width:96px;height:72px}}
+
+/* Both roastery buttons side by side in second menu row 31.12.2026 */
+@media (min-width:641px){
+header nav{font-size:.88rem!important;column-gap:.35rem!important;row-gap:.3rem!important}
+header nav a,header nav button{padding:.4rem .6rem!important}
+}
