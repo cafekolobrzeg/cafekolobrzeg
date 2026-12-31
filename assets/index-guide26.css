@@ -135,3 +135,11 @@ html,body{margin:0;padding:0}
 header nav,header nav>div,header nav ul{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}
 header nav a,header nav button{white-space:nowrap!important}
 }
+
+/* Page shifted right fix 31.12.2026: no horizontal overflow anywhere. */
+html,body{overflow-x:hidden!important;max-width:100%!important}
+*,*::before,*::after{box-sizing:border-box}
+img,video,figure{max-width:100%!important}
+img{height:auto}
+.seo-main,.seo-head,.seo-foot{overflow-x:hidden!important}
+header{max-width:100%!important;overflow-x:hidden!important}
