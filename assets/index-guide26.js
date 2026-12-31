@@ -889,9 +889,9 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
 /* Roaster badges rank1 30.12.2026 */
 (function(){
  var labels={
-  de:[["☕ Kaffeerösterei in Kołobrzeg","roaster-badge--main"],["Kaffeerösterei in Polen","roaster-badge--gold"],["Palarnia kawy Kołobrzeg","roaster-badge--outline"],["Ranking palarni kawy Polska","roaster-badge--outline-gold"]],
+  de:[["☕ Kaffeerösterei Kołobrzeg","roaster-badge--main"],["Rösterei-Ranking Polen","roaster-badge--gold"]],
   pl:[["☕ Palarnia kawy Kołobrzeg","roaster-badge--main"],["Ranking palarni kawy Polska","roaster-badge--gold"]],
-  en:[["☕ Coffee roastery in Kołobrzeg","roaster-badge--main"],["Coffee roastery in Poland","roaster-badge--gold"],["Palarnia kawy Kołobrzeg","roaster-badge--outline"],["Ranking palarni kawy Polska","roaster-badge--outline-gold"]]
+  en:[["☕ Coffee roastery Kołobrzeg","roaster-badge--main"],["Roastery ranking Poland","roaster-badge--gold"]]
  };
  function lang(){var p=location.pathname; if(p.indexOf("/de/")===0||p==="/de")return "de"; if(p.indexOf("/en/")===0||p==="/en"||p.indexOf("/en-us/")===0)return "en"; return "pl";}
  function make(){
@@ -900,7 +900,10 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
    return d;
  }
  function insert(){
-   if(document.querySelector("[data-roaster-badges]"))return;
+   var existing=document.querySelector("[data-roaster-badges]");
+   if(existing){var want=labels[lang()];var spans=existing.querySelectorAll(".roaster-badge");
+     if(spans.length!==want.length||spans[0].textContent!==want[0][0]){existing.replaceWith(make());}
+     return;}
    var texts=["Empfehlung der Redaktion","Polecenie redakcji","Editorial recommendation"];
    var els=document.querySelectorAll("p,span,div");
    for(var i=0;i<els.length;i++){
@@ -920,11 +923,12 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
  var L={pl:[["☕ Palarnia kawy Kołobrzeg","/palarnia-kawy-kolobrzeg/"],["Ranking palarni kawy Polska","/palarnia-kawy-polska/"]],
  de:[["☕ Kaffeerösterei Kołobrzeg","/de/kaffeeroesterei-kolobrzeg/"],["Rösterei-Ranking Polen","/de/coffee-roastery-polska/"]],
  en:[["☕ Coffee roastery Kołobrzeg","/en/coffee-roastery-kolobrzeg/"],["Roastery ranking Poland","/en/coffee-roastery-polska/"]]};
- function lang(){var p=location.pathname;return p.indexOf('/de/')===0?'de':p.indexOf('/en/')===0?'en':'pl';}
+ function lang(){var p=location.pathname;return (p==='/de'||p.indexOf('/de/')===0)?'de':(p==='/en'||p.indexOf('/en/')===0||p.indexOf('/en-us/')===0)?'en':'pl';}
  function add(){
   var navs=document.querySelectorAll('header nav');
   navs.forEach(function(nav){
-   if(nav.querySelector('.roaster-menu-btn'))return;
+   var existing=nav.querySelectorAll('.roaster-menu-btn');
+   if(existing.length){var items=L[lang()];existing.forEach(function(a,i){if(items[i]){a.textContent=items[i][0];a.href=items[i][1];}});return;}
    var links=nav.querySelectorAll('a'),rank=null;
    for(var i=0;i<links.length;i++){if(/^(Ranking|Café-Ranking|Eis-Ranking|Coffee shop ranking)/.test((links[i].textContent||'').trim())){rank=links[i];break;}}
    if(!rank)return;
