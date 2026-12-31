@@ -143,3 +143,9 @@ img,video,figure{max-width:100%!important}
 img{height:auto}
 .seo-main,.seo-head,.seo-foot{overflow-x:hidden!important}
 header{max-width:100%!important;overflow-x:hidden!important}
+
+/* Ranking thumbnails 31.12.2026: every ranking entry shows its photo. */
+.ranking-thumb{width:140px;height:105px;object-fit:cover;border-radius:14px;vertical-align:middle;margin:.4rem .9rem .4rem 0}
+.seo-main ol li{margin:.5rem 0;list-style:none}
+.seo-main ol{padding-left:0}
+@media (max-width:640px){.ranking-thumb{width:96px;height:72px}}
