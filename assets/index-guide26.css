@@ -160,3 +160,7 @@ header nav a,header nav button{padding:.4rem .6rem!important}
 .seo-main figure{margin:.8rem 0!important}
 .seo-main figure img{display:block;width:100%!important;height:auto!important;max-height:26rem;object-fit:cover;border-radius:1rem}
 .roaster-badges{flex-direction:row!important}
+
+/* Images must paint 31.12.2026 */
+img{opacity:1!important;visibility:visible!important;content-visibility:visible!important}
+.ranking-thumb{display:inline-block!important;background:#f3e7d3}
