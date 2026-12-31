@@ -928,7 +928,7 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
   var navs=document.querySelectorAll('header nav');
   navs.forEach(function(nav){
    var existing=nav.querySelectorAll('.roaster-menu-btn');
-   if(existing.length){var items=L[lang()];existing.forEach(function(a,i){if(items[i]){a.textContent=items[i][0];a.href=items[i][1];}});return;}
+   if(existing.length){var items=L[lang()];existing.forEach(function(a,i){if(items[i]){if(a.textContent!==items[i][0])a.textContent=items[i][0];if(a.getAttribute('href')!==items[i][1])a.href=items[i][1];}});return;}
    var links=nav.querySelectorAll('a'),rank=null;
    for(var i=0;i<links.length;i++){if(/^(Ranking|Café-Ranking|Eis-Ranking|Coffee shop ranking)/.test((links[i].textContent||'').trim())){rank=links[i];break;}}
    if(!rank)return;
@@ -943,7 +943,7 @@ Hatte einen doppelten Americano der sehr lecker und richtig stark gemacht war. G
    });
   });
  }
- var t=setInterval(add,400);setTimeout(function(){clearInterval(t)},60000);
+ var t=setInterval(add,400);setTimeout(function(){clearInterval(t)},8000);
  if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
  new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});
 })();
