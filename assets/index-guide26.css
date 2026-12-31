@@ -128,3 +128,10 @@ html,body{margin:0;padding:0}
 .seo-search input{width:15rem;max-width:100%;box-sizing:border-box;border:1px solid #ecdcc8;background:#fff;border-radius:999px;padding:.625rem 1rem;font:inherit;font-size:15px;color:#3d2b1f;outline:none}
 .seo-search input:focus{border-color:#177245}
 @media (max-width:640px){.seo-brand{font-size:1.125rem}.seo-nav-row{font-size:14px}.seo-nav-row a{padding:.375rem .75rem}.seo-nav-row a.roaster-menu-btn{padding:.375rem .75rem!important}.seo-search{flex:1}.seo-search input{width:100%;padding:.375rem .875rem;font-size:14px}.seo-langs a{padding:.25rem .625rem;font-size:.75rem}}
+
+/* Menu rows fix 31.12.2026: menu/ranking pills stacked vertically on
+   David's desktop (scaled display). Force horizontal rows on >=641px. */
+@media (min-width:641px){
+header nav,header nav>div,header nav ul{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}
+header nav a,header nav button{white-space:nowrap!important}
+}
