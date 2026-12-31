@@ -155,3 +155,8 @@ header{max-width:100%!important;overflow-x:hidden!important}
 header nav{font-size:.88rem!important;column-gap:.35rem!important;row-gap:.3rem!important}
 header nav a,header nav button{padding:.4rem .6rem!important}
 }
+
+/* Mobile hero gap fix 31.12.2026 */
+.seo-main figure{margin:.8rem 0!important}
+.seo-main figure img{display:block;width:100%!important;height:auto!important;max-height:26rem;object-fit:cover;border-radius:1rem}
+.roaster-badges{flex-direction:row!important}
